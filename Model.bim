@@ -1,0 +1,416 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "es-PE",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/Alonso\\SQLEXPRESS;Clinica_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "Alonso\\SQLEXPRESS",
+            "database": "Clinica_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "alonso\\sqlexpress;Clinica_DW",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Doctor",
+        "columns": [
+          {
+            "name": "id_doctor",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_doctor"
+          },
+          {
+            "name": "nombre_doctor",
+            "dataType": "string",
+            "sourceColumn": "nombre_doctor"
+          },
+          {
+            "name": "doctor_bk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "doctor_bk"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Alonso\\SQLEXPRESS;Clinica_DW\",",
+                "    DW_D_Doctor = Source{[Schema=\"DW\",Item=\"D_Doctor\"]}[Data]",
+                "in",
+                "    DW_D_Doctor"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Especialidad",
+        "columns": [
+          {
+            "name": "id_especialidad",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_especialidad"
+          },
+          {
+            "name": "especialidad",
+            "dataType": "string",
+            "sourceColumn": "especialidad"
+          },
+          {
+            "name": "especialidad_bk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "especialidad_bk"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Alonso\\SQLEXPRESS;Clinica_DW\",",
+                "    DW_D_Especialidad = Source{[Schema=\"DW\",Item=\"D_Especialidad\"]}[Data]",
+                "in",
+                "    DW_D_Especialidad"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Hospital",
+        "columns": [
+          {
+            "name": "id_hospital",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_hospital"
+          },
+          {
+            "name": "nombre_hospital",
+            "dataType": "string",
+            "sourceColumn": "nombre_hospital"
+          },
+          {
+            "name": "hospital_bk",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "hospital_bk"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Alonso\\SQLEXPRESS;Clinica_DW\",",
+                "    DW_D_Hospital = Source{[Schema=\"DW\",Item=\"D_Hospital\"]}[Data]",
+                "in",
+                "    DW_D_Hospital"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Paciente",
+        "columns": [
+          {
+            "name": "id_paciente",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_paciente"
+          },
+          {
+            "name": "nombre",
+            "dataType": "string",
+            "sourceColumn": "nombre"
+          },
+          {
+            "name": "edad",
+            "dataType": "int64",
+            "sourceColumn": "edad"
+          },
+          {
+            "name": "genero",
+            "dataType": "string",
+            "sourceColumn": "genero"
+          },
+          {
+            "name": "paciente_bk",
+            "dataType": "int64",
+            "sourceColumn": "paciente_bk"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Alonso\\SQLEXPRESS;Clinica_DW\",",
+                "    DW_D_Paciente = Source{[Schema=\"DW\",Item=\"D_Paciente\"]}[Data]",
+                "in",
+                "    DW_D_Paciente"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Tiempo",
+        "columns": [
+          {
+            "name": "idT",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "idT"
+          },
+          {
+            "name": "fecha_admision",
+            "dataType": "dateTime",
+            "sourceColumn": "fecha_admision"
+          },
+          {
+            "name": "dia",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "dia"
+          },
+          {
+            "name": "mes",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "mes"
+          },
+          {
+            "name": "anio",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "anio"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Alonso\\SQLEXPRESS;Clinica_DW\",",
+                "    DW_D_Tiempo = Source{[Schema=\"DW\",Item=\"D_Tiempo\"]}[Data]",
+                "in",
+                "    DW_D_Tiempo"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendario",
+            "levels": [
+              {
+                "name": "anio",
+                "ordinal": 0,
+                "column": "anio"
+              },
+              {
+                "name": "mes",
+                "ordinal": 1,
+                "column": "mes"
+              },
+              {
+                "name": "dia",
+                "ordinal": 2,
+                "column": "dia"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Consultas",
+        "columns": [
+          {
+            "name": "id_doctor",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_doctor"
+          },
+          {
+            "name": "id_paciente",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_paciente"
+          },
+          {
+            "name": "id_especialidad",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_especialidad"
+          },
+          {
+            "name": "id_hospital",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "id_hospital"
+          },
+          {
+            "name": "idT",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "idT"
+          },
+          {
+            "name": "Monto_Facturado",
+            "dataType": "double",
+            "sourceColumn": "Monto_Facturado"
+          },
+          {
+            "name": "Dias_Instancia",
+            "dataType": "int64",
+            "sourceColumn": "Dias_Instancia"
+          },
+          {
+            "name": "Cantidad_Consultas",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad_Consultas"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/Alonso\\SQLEXPRESS;Clinica_DW\",",
+                "    DW_F_Consulta = Source{[Schema=\"DW\",Item=\"F_Consulta\"]}[Data]",
+                "in",
+                "    DW_F_Consulta"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Facturado",
+            "expression": " SUM(Consultas[Monto_Facturado])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Consultas",
+            "expression": " SUM(Consultas[Cantidad_Consultas])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Dias Estancia",
+            "expression": " AVERAGE(Consultas[Dias_Instancia])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Pacientes Unicos",
+            "expression": " DISTINCTCOUNT(Consultas[id_paciente])"
+          },
+          {
+            "name": "Frecuencia Visita",
+            "expression": " DIVIDE([Total Consultas], [Pacientes Unicos], 0)",
+            "formatString": "0.00"
+          },
+          {
+            "name": "% Del Total Facturado",
+            "expression": " DIVIDE([Total Facturado], CALCULATE([Total Facturado], ALL(Consultas)), 0)",
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          },
+          {
+            "name": "% Aporte Especialidad",
+            "expression": [
+              " ",
+              "DIVIDE(",
+              "    [Total Facturado], ",
+              "    CALCULATE([Total Facturado], ALL(Especialidad)), ",
+              "    0",
+              ")"
+            ],
+            "formatString": "0.00 %;-0.00 %;0.00 %"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "718caa86-0b4b-43a8-8f4e-c7c087737e07",
+        "fromTable": "Consultas",
+        "fromColumn": "id_doctor",
+        "toTable": "Doctor",
+        "toColumn": "id_doctor"
+      },
+      {
+        "name": "0041175a-8ab6-4a0a-9ddc-bb1687f5039a",
+        "fromTable": "Consultas",
+        "fromColumn": "id_especialidad",
+        "toTable": "Especialidad",
+        "toColumn": "id_especialidad"
+      },
+      {
+        "name": "41192bbf-02c3-4066-b52d-1a884da9aab3",
+        "fromTable": "Consultas",
+        "fromColumn": "id_hospital",
+        "toTable": "Hospital",
+        "toColumn": "id_hospital"
+      },
+      {
+        "name": "432dae13-442e-47d7-a5f2-3e717fc662a3",
+        "fromTable": "Consultas",
+        "fromColumn": "id_paciente",
+        "toTable": "Paciente",
+        "toColumn": "id_paciente"
+      },
+      {
+        "name": "e5eeb351-1cf2-45bc-8347-9cf6b2b764ba",
+        "fromTable": "Consultas",
+        "fromColumn": "idT",
+        "toTable": "Tiempo",
+        "toColumn": "idT"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
